@@ -84,7 +84,7 @@ footer.site{background:var(--navy);color:var(--ice);border-top:3px solid var(--g
 function curQuiz(){ var qid=(currentData&&currentData.state&&currentData.state.quiz)||"be";
   var qz=(window.QUIZZES&&window.QUIZZES[qid])||(window.QUIZZES&&window.QUIZZES.be); return (qz&&qz.questions)||[]; }
 function numQ(){ return curQuiz().length; }
-var DURATION_MS = 30000;
+var DURATION_MS = 15000;
 var FXSET = ["confetti","sparks","stars","streamers","champagne","fireworks"];
 var FXPAL = ["#0D7EA0","#1A3A5C","#1E7A52","#B47C2B","#CFE3EF","#595959","#B23A3A","#E8A020"];
 
@@ -204,10 +204,9 @@ function renderReveal(){ var st=currentData.state; var cq=st.currentQ||0; var q=
   if(revealDoneFor!==cq){ revealDoneFor=cq; if(round.length>0 && round[0].pts>0){ launchFx(FXSET[cq%FXSET.length],3400); } }
   if(advanceArmedFor!==cq){ advanceArmedFor=cq; if(advanceTimer) clearTimeout(advanceTimer); advanceTimer=setTimeout(function(){ nextQuestion(); },8000); } }
 function renderFinal(){ var list=playerArray().sort(function(a,b){return b.total-a.total;}); var top=list.slice(0,3); var order=[1,0,2]; var podHtml='<div class="podium">';
-  order.forEach(function(oi){ if(!top[oi]) return; var p=top[oi]; var rank=oi+1; podHtml+='<div class="pod p'+rank+'">'+(rank===1?'<div class="dancer">🕺</div>':'')+'<div class="plate"><div class="rank">'+rank+'</div><div class="av">'+esc(p.avatar)+'</div><div class="nm">'+esc(p.name)+'</div><div class="pts">'+p.total+' Punkte</div></div></div>'; }); podHtml+='</div>';
+  order.forEach(function(oi){ if(!top[oi]) return; var p=top[oi]; var rank=oi+1; podHtml+='<div class="pod p'+rank+'">'+(rank===1?'<div class="dancer">🎅</div>':'')+'<div class="plate"><div class="rank">'+rank+'</div><div class="av">'+esc(p.avatar)+'</div><div class="nm">'+esc(p.name)+'</div><div class="pts">'+p.total+' Punkte</div></div></div>'; }); podHtml+='</div>';
   var fullHtml=""; list.forEach(function(p,idx){ fullHtml+='<div class="rrow'+(idx===0?" win":"")+'"><span class="pos">'+(idx+1)+'.</span><span class="av" style="font-size:1.4rem">'+esc(p.avatar)+'</span><span class="nm">'+esc(p.name)+'</span><span class="pts">'+p.total+'</span></div>'; });
   main.innerHTML='<div class="card center"><h1 style="color:var(--navy);font-size:clamp(2.2rem,6vw,4rem)">Endstand</h1>'+podHtml+
-    '<p style="font-weight:700;color:var(--gold2);font-size:1.3rem;margin-top:6px">Der Sieger bekommt den Nikolaus.</p>'+
     '<div class="finalfull" style="max-width:640px;margin:16px auto 0;text-align:left"><h3 style="color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:6px">Komplette Rangliste</h3>'+(fullHtml||'<p class="muted">Keine Teilnehmer</p>')+'</div>'+
     '<div class="btnrow"><button class="btn" id="btnNew3">Neues Spiel</button></div></div>';
   document.getElementById("btnNew3").onclick=renderWelcome; if(!finalDone){ finalDone=true; launchFx("champagne",6000); launchFx("fireworks",6000); } }
@@ -225,7 +224,9 @@ function probeConnection(){ try{ var cref=db.ref(".info/connected"); var seen=fa
     if(s.val()===true){ seen=true; c.className="connbadge ok"; c.textContent="Mit der Datenbank verbunden"; } else { c.className="connbadge warn"; c.textContent=seen?"Verbindung unterbrochen ...":"Verbinde mit der Datenbank ..."; } });
   setTimeout(function(){ var c=document.getElementById("conn"); if(c && !seen){ c.className="connbadge err"; c.innerHTML="Keine Verbindung. Prüfe die <b>databaseURL</b> (Region europe-west1) in firebase-config.js und ob eine <b>Realtime Database</b> existiert."; } },8000);
   }catch(e){} }
-(function boot(){ if(!configOk()){ renderSetup(); return; } if(!initFirebase()){ renderSetup(); return; } renderWelcome(); })();
+(function boot(){ if(!configOk()){ renderSetup(); return; } if(!initFirebase()){ renderSetup(); return; }
+  var m=location.search.match(/[?&]quiz=([a-z]+)/i);
+  if(m && window.QUIZZES && window.QUIZZES[m[1].toLowerCase()]){ newGame(m[1].toLowerCase()); } else { renderWelcome(); } })();
 </script>
 </body>
 </html>

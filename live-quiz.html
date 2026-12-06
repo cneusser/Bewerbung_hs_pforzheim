@@ -84,7 +84,7 @@ function curQuiz(){
 }
 function numQ(){ return curQuiz().length; }
 
-var DURATION_MS = 30000;
+var DURATION_MS = 15000;
 var AVATARS = ["🦊","🐯","🐼","🦉","🐧","🦋","🐙","🦄","🐝","🐢","🦎","🐨","🦍","🐬","🦩","🐸","🦆","🐱","🐶","🦁"];
 var FXSET = ["confetti","sparks","stars","streamers","champagne","fireworks"];
 var FXPAL = ["#0D7EA0","#1A3A5C","#1E7A52","#B47C2B","#CFE3EF","#595959","#B23A3A","#E8A020"];
@@ -223,7 +223,7 @@ function renderFinal(){
   var ri=myRankInfo(); var isFirst = ri.pos===1; var top3=ri.list.slice(0,3); var top3Html="";
   top3.forEach(function(p,idx){ top3Html+='<div class="rrow"><span class="pos">'+(idx+1)+'.</span><span style="font-size:1.4rem">'+esc(p.avatar)+'</span><span class="nm">'+esc(p.name)+'</span><span class="pt">'+p.total+'</span></div>'; });
   main.innerHTML='<div class="card finalbox">'+youAreBar()+'<h2 style="color:var(--navy)">Endstand</h2>'+
-    (isFirst?'<div class="dancer">🕺</div><div style="font-weight:700;color:var(--gold2);font-size:1.4rem">Du hast gewonnen! Hol dir den Nikolaus.</div>':'')+
+    (isFirst?'<div class="dancer">🎅</div><div style="font-weight:700;color:var(--gold2);font-size:1.4rem">Du hast gewonnen!</div>':'')+
     '<div class="rankbig">Rang '+(ri.pos>0?ri.pos:"-")+' von '+ri.total+'</div>'+
     '<div class="top3"><h3 style="color:var(--navy);font-size:1.2rem;margin-bottom:8px">Top 3</h3>'+(top3Html||'<p class="muted">Keine Daten</p>')+'</div></div>';
   if(isFirst && !finalFxDone){ finalFxDone=true; launchFx("champagne",6500); launchFx("fireworks",6500); }

@@ -1,37 +1,22 @@
-UPLOAD-PAKET PROBEVORLESUNG HS PFORZHEIM
-Repository: cneusser.github.io/Bewerbung_hs_pforzheim/
-=====================================================
+UPLOAD-PAKET PROBEVORLESUNG HS PFORZHEIM  (Repo: Bewerbung_hs_pforzheim)
+=======================================================================
+ALLE Dateien in den WURZELORDNER des Repos laden (gleichnamige ueberschreiben):
 
-1) ALLE DATEIEN AUS DIESEM ZIP in den WURZELORDNER des Repos laden
-   (vorhandene gleichnamige Dateien ueberschreiben):
+  probevorlesung.html            schlanker Hub -> zwei Vortrags-Unterseiten
+  vortrag-breakeven.html         Vortrag 1 (DE): Folien + Schieberegler, Selbsttest, Live-Quiz BE
+  vortrag-sourcing.html          Vortrag 2 (EN): Slides + TCO-Challenge, Puzzle, Live-Quiz Sourcing
+  261207_Probevorlesung_DE_BreakEven_HS_Pforzheim.pdf   (13 Folien inkl. blauer Kapiteltrenner)
+  261207_Probevorlesung_EN_Sourcing_HS_Pforzheim.pdf    (12 Folien inkl. Kapiteltrenner)
+  breakeven.html                 Break-Even-Schieberegler (neu, aufgeraeumt)
+  quiz.html                      Online-Selbsttest (Transfer-Fragen)
+  tco.html                       Total-Cost-Challenge (2 Runden, mit Distraktoren)
+  tco_puzzle_blocks.pdf          haptische Kostenbloecke
+  live-admin.html / live-quiz.html / quiz-questions.js / firebase-config.js   Online-Live-Quiz
 
-   probevorlesung.html                              (aktualisiert: 7 Folien, Online-Live-Quiz)
-   261207_Probevorlesung_DE_BreakEven_HS_Pforzheim.pdf   (finaler DE-Foliensatz)
-   261207_Probevorlesung_EN_Sourcing_HS_Pforzheim.pdf    (finaler EN-Foliensatz)
-   breakeven.html        (Live-Schieberegler)
-   quiz.html             (Online-Selbsttest, 16,7 %-Fassung)
-   tco.html              (Total-Cost-Challenge, 2 Runden mit Distraktoren)
-   tco_puzzle_blocks.pdf (haptische Kostenbloecke)
-   live-admin.html       (Live-Quiz HOST, am Beamer)
-   live-quiz.html        (Live-Quiz SPIELER, Handy)
-   quiz-questions.js     (beide Fragensaetze)
-   firebase-config.js    (Firebase-Konfiguration, bereits ausgefuellt)
+  index.html, bewerbung.html, dhbw-lehre.html, ueber-mich.html liegen schon im Repo (unveraendert).
 
-   index.html, bewerbung.html, dhbw-lehre.html, ueber-mich.html liegen bereits
-   im Repo und bleiben unveraendert.
+FIREBASE-REGELN fuer die Veranstaltung oeffnen (Projekt osnabrueck-quiz, Realtime Database -> Rules):
+  { "rules": { ".read": true, ".write": true } }   danach wieder schliessen.
 
-2) FIREBASE-REGELN OEFFNEN (nur fuer die Zeit der Veranstaltung)
-   Firebase-Konsole -> Projekt "osnabrueck-quiz" -> Realtime Database -> Rules:
-       { "rules": { ".read": true, ".write": true } }
-   Veroeffentlichen. NACH der Probevorlesung wieder schliessen
-   (".read": false, ".write": false) oder die Daten loeschen.
-
-3) VORHER TESTEN
-   .../Bewerbung_hs_pforzheim/live-admin.html oeffnen -> Quiz waehlen ->
-   mit dem Handy ueber den QR beitreten -> einmal durchspielen.
-
-ABLAUF AM 7.12.
-   Festigung: von den Folien auf live-admin.html am Beamer wechseln,
-   Quiz waehlen (Break-Even bzw. Sourcing), Kommission scannt den QR,
-   meldet sich mit Fantasiename an, vier Fragen gegeneinander,
-   Sieger bekommt den Nikolaus. Ohne Netz: Ampelkarten A bis D.
+LIVE-QUIZ: Host oeffnet live-admin.html?quiz=be (bzw. ?quiz=sourcing) -> Raumcode+QR -> Teilnehmer
+scannen und spielen mit Fantasiename gegeneinander (15 s pro Frage). Ohne Netz: Ampelkarten A-D.
