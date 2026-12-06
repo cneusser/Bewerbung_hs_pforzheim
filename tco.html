@@ -3,125 +3,209 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Total Cost of Ownership · Stay or Switch? · HS Pforzheim · Dr. Christian Neusser</title>
+<title>Total Cost Challenge · Stay or Switch? · HS Pforzheim · Dr. Christian Neusser</title>
 <style>
   :root{--navy:#1A3A5C;--navy2:#0f5070;--teal:#0D7EA0;--gold:#E8A020;--light:#F4F7FA;--ink:#24303B;--ok:#1E7A52;--no:#B23A3A;--line:#DCE3EC}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:"Segoe UI",system-ui,Arial,sans-serif;background:var(--light);color:var(--ink);line-height:1.5}
-  .wrap{max-width:520px;margin:0 auto;padding:4vh 5vw 8vh}
-  header{text-align:center;margin-bottom:2.4vh}
-  .kick{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:700}
-  h1{font-size:1.65rem;color:var(--navy);margin:.3rem 0 .3rem}
-  .sub{color:#5a6b7b;font-size:.98rem}
-  .towers{display:flex;justify-content:center;align-items:flex-end;gap:2.2rem;height:260px;margin:2.4vh 0 1rem;position:relative}
-  .col{display:flex;flex-direction:column;align-items:center;width:120px}
-  .bar{width:96px;border-radius:8px 8px 0 0;display:flex;flex-direction:column-reverse;overflow:hidden;transition:height .45s ease}
-  .seg{width:100%;color:#fff;font-size:.72rem;font-weight:700;display:flex;align-items:center;justify-content:center;border-top:1px solid rgba(255,255,255,.35)}
-  .lab{margin-top:.5rem;font-weight:700;color:var(--navy);font-size:.95rem}
+  .wrap{max-width:520px;margin:0 auto;padding:3.5vh 5vw 8vh}
+  header{text-align:center;margin-bottom:1.6vh}
+  .kick{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:700}
+  h1{font-size:1.55rem;color:var(--navy);margin:.3rem 0 .2rem}
+  .round{display:inline-block;background:var(--navy);color:#fff;border-radius:20px;padding:.2rem .9rem;font-size:.8rem;font-weight:700;margin-top:.4rem}
+  .scn{background:#fff;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;padding:.9rem 1rem;margin:1.6vh 0;font-size:.98rem}
+  .scn b{color:var(--navy)}
+  .step{font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);font-weight:700;margin:1.4vh 0 .6rem}
+  .predict{display:flex;gap:.7rem}
+  .pbtn{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:.8rem;font-size:1rem;font-weight:700;color:var(--navy);cursor:pointer}
+  .pbtn:hover{border-color:var(--teal)}
+  .pbtn.sel{border-color:var(--navy);background:#eef4fa}
+  .plot{position:relative;height:230px;display:flex;justify-content:center;align-items:flex-end;gap:2.6rem;border-bottom:2px solid var(--line);margin-top:1.2vh}
+  .bar{width:92px;border-radius:8px 8px 0 0;display:flex;flex-direction:column-reverse;overflow:hidden;transition:height .4s ease}
+  .seg{width:100%;color:#fff;font-size:.72rem;font-weight:700;display:flex;align-items:center;justify-content:center;border-top:1px solid rgba(255,255,255,.35);min-height:16px}
+  .refline{position:absolute;left:0;right:0;border-top:2px dashed var(--gold);z-index:3}
+  .refcap{position:absolute;right:2px;font-size:.7rem;color:#b7860b;font-weight:700;background:var(--light);padding:0 5px;transform:translateY(-55%);z-index:3}
+  .labels{display:flex;justify-content:center;gap:2.6rem;margin-top:.5rem}
+  .labels .col{width:92px;text-align:center}
+  .lab{font-weight:700;color:var(--navy);font-size:.95rem}
   .tot{font-size:1.15rem;font-weight:800;color:var(--navy)}
-  .refline{position:absolute;left:0;right:0;border-top:2px dashed var(--gold)}
-  .refcap{position:absolute;right:2px;transform:translateY(-100%);font-size:.7rem;color:#b7860b;font-weight:700}
-  .adds{margin:1.6vh 0}
-  .adds h2{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:.6rem}
-  .chip{display:flex;justify-content:space-between;align-items:center;width:100%;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:.75rem 1rem;margin-bottom:.6rem;cursor:pointer;font-size:1rem;transition:.15s}
+  .adds{margin:1.6vh 0 0}
+  .chip{display:flex;justify-content:space-between;align-items:center;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:.7rem 1rem;margin-bottom:.55rem;cursor:pointer;font-size:1rem;transition:.15s}
   .chip:hover{border-color:var(--teal)}
   .chip.on{border-color:var(--navy);background:#eef4fa}
-  .chip .amt{font-weight:800;color:var(--navy)}
-  .chip .box{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);margin-right:.7rem;flex:0 0 auto;display:flex;align-items:center;justify-content:center;color:#fff}
+  .chip.bad{border-color:var(--no);background:#fbeaea}
+  .chip.bad .txt{text-decoration:line-through;color:var(--no)}
+  .chip .box{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);margin-right:.7rem;flex:0 0 auto;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.8rem}
   .chip.on .box{background:var(--navy);border-color:var(--navy)}
   .chip .txt{display:flex;align-items:center}
-  .verdict{border-radius:12px;padding:1rem 1.1rem;font-size:1rem;margin-top:.6rem;background:#fff;border:1px solid var(--line)}
+  .chip .amt{font-weight:800;color:var(--navy)}
+  .verdict{border-radius:12px;padding:1rem 1.1rem;font-size:1rem;margin-top:1rem;background:#fff;border:1px solid var(--line)}
   .verdict.cheap{border-color:var(--ok);background:#eaf6ef}
   .verdict.exp{border-color:var(--no);background:#fbeaea}
   .verdict b{color:var(--navy)}
+  .score{text-align:center;font-weight:700;color:var(--navy);margin-top:1rem}
   .row{display:flex;gap:.6rem;margin-top:1rem}
-  .btn{flex:1;text-align:center;border:none;border-radius:10px;padding:.75rem;font-size:.95rem;font-weight:700;cursor:pointer}
+  .btn{flex:1;text-align:center;border:none;border-radius:10px;padding:.8rem;font-size:.98rem;font-weight:700;cursor:pointer}
   .btn.primary{background:var(--navy);color:#fff}
   .btn.ghost{background:#fff;border:1px solid var(--line);color:var(--navy)}
-  footer{text-align:center;color:#8494a3;font-size:.8rem;margin-top:3vh}
+  .btn[disabled]{opacity:.4;cursor:default}
+  .hidden{display:none}
+  footer{text-align:center;color:#8494a3;font-size:.78rem;margin-top:3vh}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div class="kick">Guest lecture · Pforzheim University</div>
-    <h1>Stay or switch the supplier?</h1>
-    <div class="sub">A platform offers 8% off per unit. Build the two cost towers and see the true cost.</div>
+    <h1>Total Cost Challenge</h1>
+    <div class="round" id="roundTag">Round 1 of 2</div>
   </header>
 
-  <div class="towers">
-    <div class="refline" id="refline"></div>
-    <div class="refcap" id="refcap">Stay = 100</div>
-    <div class="col">
-      <div class="bar" id="barStay" style="background:var(--teal)"></div>
-      <div class="lab">Stay</div>
-      <div class="tot" id="totStay">100</div>
+  <div class="scn" id="scn"></div>
+
+  <div id="predictBlock">
+    <div class="step">1 · Predict before you calculate</div>
+    <div class="predict">
+      <button class="pbtn" data-p="switch">Switch is cheaper</button>
+      <button class="pbtn" data-p="stay">Stay is cheaper</button>
     </div>
-    <div class="col">
+  </div>
+
+  <div id="calcBlock" class="hidden">
+    <div class="step">2 · Build the towers</div>
+    <div class="plot">
+      <div class="refline" id="refline"></div><div class="refcap" id="refcap">Stay 100</div>
+      <div class="bar" id="barStay"></div>
       <div class="bar" id="barSwitch"></div>
-      <div class="lab">Switch</div>
-      <div class="tot" id="totSwitch">92</div>
+    </div>
+    <div class="labels">
+      <div class="col"><div class="lab">Stay</div><div class="tot" id="totStay">100</div></div>
+      <div class="col"><div class="lab">Switch</div><div class="tot" id="totSwitch">—</div></div>
+    </div>
+    <div class="adds"><div class="step">3 · Add the switching costs you think apply</div><div id="chips"></div></div>
+    <div class="verdict" id="verdict">Add the costs, then reveal the result.</div>
+    <div class="row">
+      <button class="btn ghost" id="reveal">Reveal &amp; check my prediction</button>
+      <button class="btn primary" id="next">Next round</button>
     </div>
   </div>
 
-  <div class="adds">
-    <h2>Add the hidden switching costs</h2>
-    <div id="chips"></div>
-  </div>
-
-  <div class="verdict cheap" id="verdict">Switch looks <b>8% cheaper</b> on unit price alone (92 vs 100). But unit price is not the full cost — add the switching costs above.</div>
-
-  <div class="row">
-    <button class="btn ghost" id="reset">Reset</button>
-    <button class="btn primary" id="all">Add all costs</button>
-  </div>
-
+  <div class="score" id="score"></div>
   <footer>Total cost of ownership · illustrative cost index · Dr. Christian Neusser · HS Pforzheim</footer>
 </div>
 
 <script>
-  var STAY=100, UNIT=92;
-  var ADD=[
-    {k:"requal", t:"Requalification & first-article", v:6, c:"#1A3A5C"},
-    {k:"risk",   t:"Single-source risk", v:5, c:"#0D7EA0"},
-    {k:"buffer", t:"Buffer stock (capital)", v:3, c:"#E8A020"}
+  var ROUNDS=[
+    {tag:"Round 1 of 2",
+     scn:"A <b>critical, single-source</b> component with supplier-specific tooling. A platform offers <b>8% off</b> per unit if you switch to a new supplier abroad. <b>Pick only the costs that really apply.</b>",
+     unit:92, best:"stay",
+     costs:[{k:"requal",t:"Requalification & first-article",v:6,valid:true},
+            {k:"sunk",t:"Old tooling already paid (sunk)",v:4,valid:false},
+            {k:"risk",t:"Single-source risk",v:5,valid:true},
+            {k:"hq",t:"Allocated head-office overhead",v:7,valid:false},
+            {k:"buffer",t:"Buffer stock (capital)",v:3,valid:true}]},
+    {tag:"Round 2 of 2",
+     scn:"A <b>standard commodity part</b>, already <b>dual-sourced</b> and easy to qualify. The same platform again offers <b>8% off</b> per unit. <b>Pick only the costs that really apply.</b>",
+     unit:92, best:"switch",
+     costs:[{k:"requal",t:"Requalification (minimal)",v:1,valid:true},
+            {k:"sunk",t:"Old tooling already paid (sunk)",v:4,valid:false},
+            {k:"risk",t:"Supply risk (low)",v:1,valid:true},
+            {k:"hq",t:"Allocated head-office overhead",v:7,valid:false},
+            {k:"buffer",t:"Buffer stock (small)",v:1,valid:true}]}
   ];
-  var on={requal:false,risk:false,buffer:false};
-  var MAX=UNIT+ADD.reduce(function(a,b){return a+b.v;},0); // 106
-  var PXMAX=240; // px for MAX
-  var chips=document.getElementById('chips');
-  ADD.forEach(function(a){
-    var d=document.createElement('div'); d.className='chip'; d.id='chip_'+a.k;
-    d.innerHTML='<span class="txt"><span class="box">✓</span>'+a.t+'</span><span class="amt">+'+a.v+'</span>';
-    d.onclick=function(){ on[a.k]=!on[a.k]; render(); };
-    chips.appendChild(d);
-  });
-  function switchTotal(){ var t=UNIT; ADD.forEach(function(a){ if(on[a.k]) t+=a.v; }); return t; }
-  function px(v){ return Math.round(v/MAX*PXMAX); }
+  var STAY=100, PLOT=224; // px
+  var ri=0, on={}, prediction=null, revealed=false, score=0, answered=0;
+
+  function R(){return ROUNDS[ri];}
+  function maxTot(){var r=R();var m=r.unit;r.costs.forEach(function(c){m+=c.v;});return Math.max(m,STAY);}
+  function px(v){return Math.round(v/maxTot()*PLOT);}
+  function switchTotal(){var r=R();var t=r.unit;r.costs.forEach(function(c){if(on[c.k])t+=c.v;});return t;}
+
+  function loadRound(){
+    var r=R(); on={}; prediction=null; revealed=false;
+    document.getElementById('roundTag').textContent=r.tag;
+    document.getElementById('scn').innerHTML=r.scn;
+    document.getElementById('predictBlock').classList.remove('hidden');
+    document.getElementById('calcBlock').classList.add('hidden');
+    document.querySelectorAll('.pbtn').forEach(function(b){b.classList.remove('sel');});
+    var chips=document.getElementById('chips'); chips.innerHTML='';
+    r.costs.forEach(function(c){
+      var d=document.createElement('div'); d.className='chip'; d.id='chip_'+c.k;
+      d.innerHTML='<span class="txt"><span class="box">✓</span>'+c.t+'</span><span class="amt">+'+c.v+'</span>';
+      d.onclick=function(){ if(revealed)return; on[c.k]=!on[c.k]; render(); };
+      chips.appendChild(d);
+    });
+    document.getElementById('next').style.display='none';
+    document.getElementById('reveal').disabled=false;
+    render();
+  }
   function render(){
-    // Stay bar
-    var bs=document.getElementById('barStay'); bs.style.height=px(STAY)+'px'; bs.innerHTML='<div class="seg" style="height:100%;background:var(--teal)">100</div>';
-    document.getElementById('totStay').textContent='100';
-    // Switch bar (stacked)
+    var r=R();
+    var bs=document.getElementById('barStay'); bs.style.height=px(STAY)+'px';
+    bs.innerHTML='<div class="seg" style="height:100%;background:var(--teal)">100</div>';
     var sw=document.getElementById('barSwitch'); sw.innerHTML='';
-    function seg(label,v,color){ var s=document.createElement('div'); s.className='seg'; s.style.height=px(v)+'px'; s.style.background=color; s.textContent=label; sw.appendChild(s); }
-    seg('92',UNIT,'#6b8bb0');
-    ADD.forEach(function(a){ if(on[a.k]) seg('+'+a.v,a.v,a.c); });
+    function seg(l,v,c){var s=document.createElement('div');s.className='seg';s.style.height=px(v)+'px';s.style.background=c;s.textContent=l;sw.appendChild(s);}
+    seg(''+r.unit,r.unit,'#6b8bb0');
+    var pal=['#1A3A5C','#0D7EA0','#E8A020'];
+    r.costs.forEach(function(c,i){ if(on[c.k]) seg('+'+c.v,c.v,pal[i%3]); });
     var tot=switchTotal(); sw.style.height=px(tot)+'px';
     document.getElementById('totSwitch').textContent=tot;
-    ADD.forEach(function(a){ document.getElementById('chip_'+a.k).className='chip'+(on[a.k]?' on':''); });
-    // reference line at Stay=100
-    var rl=document.getElementById('refline'); rl.style.bottom=(px(STAY)+58)+'px';
-    document.getElementById('refcap').style.bottom=(px(STAY)+58)+'px';
-    // verdict
-    var v=document.getElementById('verdict');
-    if(tot<STAY){ v.className='verdict cheap'; v.innerHTML='So far Switch is <b>'+(STAY-tot)+' below</b> Stay. Keep adding the real switching costs.'; }
-    else if(tot===STAY){ v.className='verdict'; v.innerHTML='Switch now equals Stay (100). One more cost tips it.'; }
-    else { v.className='verdict exp'; v.innerHTML='Switch is now <b>'+(tot-STAY)+' above</b> Stay ('+tot+' vs 100). Cheaper per unit, <b>costlier in total</b>. Recommendation: stay, and build a second source over time.'; }
+    document.getElementById('totStay').textContent='100';
+    r.costs.forEach(function(c){
+      var el=document.getElementById('chip_'+c.k);
+      el.className='chip'+(on[c.k]?' on':'')+(revealed&&!c.valid?' bad':'');
+      if(revealed&&!c.valid){ var a=el.querySelector('.amt'); if(a){a.textContent="not relevant";a.style.color='var(--no)';} }
+    });
+    document.getElementById('refline').style.bottom=px(STAY)+'px';
+    document.getElementById('refcap').style.bottom=px(STAY)+'px';
+    if(!revealed){
+      var v=document.getElementById('verdict'); v.className='verdict';
+      v.innerHTML= tot<STAY ? 'Switch is currently <b>'+(STAY-tot)+' below</b> Stay. Have you added every real cost?'
+                 : tot===STAY ? 'Switch now equals Stay. One more cost tips it.'
+                 : 'Switch is currently <b>'+(tot-STAY)+' above</b> Stay.';
+    }
   }
-  document.getElementById('all').onclick=function(){ on={requal:true,risk:true,buffer:true}; render(); };
-  document.getElementById('reset').onclick=function(){ on={requal:false,risk:false,buffer:false}; render(); };
-  render();
+  function doReveal(){
+    if(revealed||prediction===null)return; revealed=true;
+    var r=R();
+    var picked=r.costs.filter(function(c){return !c.valid && on[c.k];});
+    r.costs.forEach(function(c){ on[c.k]=!!c.valid; });   // only the real switching costs count
+    render();
+    var tot=switchTotal(); var winner = tot<STAY ? 'switch' : 'stay';
+    var right = (prediction===winner); if(right)score++; answered++;
+    var v=document.getElementById('verdict');
+    if(winner==='stay'){
+      v.className='verdict exp';
+      v.innerHTML='<b>Stay wins.</b> The real switching costs give Switch '+tot+' vs Stay 100. Cheaper per unit, costlier in total.';
+    } else {
+      v.className='verdict cheap';
+      v.innerHTML='<b>Switch wins.</b> Switch totals '+tot+' vs 100. For a standard, dual-sourced part the real switching costs are tiny.';
+    }
+    v.innerHTML += picked.length
+      ? '<br><br>⚠ You added '+picked.length+' cost(s) that do not belong: '+picked.map(function(c){return c.t;}).join(', ')+'. Sunk and allocated costs are not decision-relevant, leave them out.'
+      : '<br><br>✓ You correctly left out the costs that do not belong (sunk tooling, allocated overhead).';
+    v.innerHTML+='<br>'+(right?'✓ Your prediction was right.':'✗ Prediction off: it depends on the item, not on a rule.');
+    document.getElementById('reveal').disabled=true;
+    document.getElementById('next').style.display = (ri<ROUNDS.length-1)?'block':'none';
+    if(ri===ROUNDS.length-1) finishScore();
+  }
+  function finishScore(){
+    document.getElementById('score').innerHTML='Your score: <b>'+score+' / '+answered+'</b>'+
+      '<br><span style="font-weight:400;color:#5a6b7b">Takeaway: total cost of ownership and context decide, not the unit price.</span>'+
+      '<br><button class="btn ghost" style="margin-top:.8rem;max-width:200px;display:inline-block" onclick="restart()">Start over</button>';
+  }
+  function restart(){ ri=0;score=0;answered=0; document.getElementById('score').innerHTML=''; loadRound(); }
+  document.querySelectorAll('.pbtn').forEach(function(b){
+    b.onclick=function(){
+      prediction=b.getAttribute('data-p');
+      document.querySelectorAll('.pbtn').forEach(function(x){x.classList.remove('sel');});
+      b.classList.add('sel');
+      document.getElementById('calcBlock').classList.remove('hidden');
+    };
+  });
+  document.getElementById('reveal').onclick=doReveal;
+  document.getElementById('next').onclick=function(){ if(ri<ROUNDS.length-1){ri++;loadRound();} };
+  loadRound();
 </script>
 </body>
 </html>
